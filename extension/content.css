@@ -1,0 +1,44 @@
+/* Preserve X's measured row height while waiting for a verdict. */
+article[data-feed-sieve="pending"],
+article[data-feed-sieve="pending"] * {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+article[data-feed-sieve="hidden"] {
+  display: none !important;
+}
+
+.feed-sieve-notice {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font: 14px/1.35 system-ui, sans-serif;
+  color: CanvasText;
+  background: Canvas;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.feed-sieve-notice span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feed-sieve-notice button {
+  flex: none;
+  margin-left: auto;
+  padding: 5px 12px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.feed-sieve-notice button:is(:hover, :focus-visible) {
+  background: color-mix(in srgb, currentColor 12%, transparent);
+}

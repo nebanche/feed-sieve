@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Feed Sieve</title>
+  <link rel="icon" href="icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="options.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><img src="icon48.png" alt="">Feed Sieve</div>
+  <nav><a href="#filter">Filter</a><a href="#archive">Archive</a></nav>
+  <a class="out" href="https://x.com/home" target="_blank" rel="noreferrer">Open X ↗</a>
+</div></header>
+<main class="wrap">
+  <p id="demo" hidden>Local preview · Changes stay in this tab. <a href="/home">Sample timeline →</a></p>
+  <p id="error" role="alert" hidden></p>
+  <section id="filter">
+    <div class="title"><h1>Feed filter</h1></div>
+    <div class="layout">
+      <form id="settings">
+        <div class="panel">
+          <label class="row"><span><b>Filter For You</b><small>Check posts before they appear on X.</small></span><input type="checkbox" id="enabled" role="switch"></label>
+          <label class="row"><span><b>Include Following</b><small>Apply the same filter to accounts you follow.</small></span><input type="checkbox" id="following" role="switch"></label>
+          <fieldset>
+            <legend>Filter method</legend>
+            <div class="choices">
+              <label><input type="radio" name="provider" value="local" checked>Local rules</label>
+              <label><input type="radio" name="provider" value="jev">Jev</label>
+            </div>
+            <p id="localNote">Catches phrases like “like if you agree” and “wait for it” on viral clips. Runs on this device.</p>
+            <div id="jevFields" hidden>
+              <p>Send post text and media type to <a href="https://docs.typesafe.ai/api/system-one" target="_blank" rel="noreferrer">TypeSafe ↗</a> for a yes or no decision. Usage charges may apply.</p>
+              <label>Jev API key<input type="password" id="jevKey" autocomplete="off" placeholder="Paste a TypeSafe key" maxlength="512"></label>
+              <small>Stored in this Chrome profile. Saving local rules removes the key.</small>
+              <div class="line"><label for="prompt">Judge question</label><button type="button" class="link" id="reset">Restore original</button></div>
+              <textarea id="prompt" rows="6" maxlength="2000"></textarea>
+              <label for="threshold" class="line">Hide at or above <output id="percent"></output></label>
+              <input id="threshold" type="range" min="1" max="100" step="1">
+              <small>Raise the threshold to hide fewer posts.</small>
+            </div>
+          </fieldset>
+          <div>
+            <label class="row"><span><b>Check for AI writing</b><small>Send remaining posts of 50+ words to Pangram. This is a separate paid service.</small></span><input type="checkbox" id="pangram" role="switch"></label>
+            <div id="pangramFields" hidden>
+              <p>Hide posts when <a href="https://docs.pangram.com/api-reference/ai-detection" target="_blank" rel="noreferrer">Pangram ↗</a> labels at least 80% of the text AI-generated. Results can be wrong.</p>
+              <label>Pangram API key<input type="password" id="pangramKey" autocomplete="off" placeholder="Paste a Pangram key" maxlength="512"></label>
+              <small>Stored in this Chrome profile. Saving with this check off removes the key.</small>
+            </div>
+          </div>
+          <label class="row"><span><b>Save a local archive</b><small>Keep up to 5,000 posts and decisions in this browser. Turning this off preserves existing entries.</small></span><input type="checkbox" id="archiveOn" role="switch"></label>
+        </div>
+        <div class="actions"><button class="primary" id="save">Save changes</button><span id="status" role="status"></span></div>
+      </form>
+      <aside>
+        <section class="panel summary">
+          <div class="line"><h2>In your archive</h2><a href="#archive" class="link">Review →</a></div>
+          <div class="number"><strong id="ratio">0%</strong> hidden</div>
+          <div class="meter"><i></i></div>
+          <p id="counts"></p>
+        </section>
+        <section class="panel">
+          <h2>Test a post</h2>
+          <p id="testNote"></p>
+          <form id="tester">
+            <textarea aria-label="Sample post" id="sample" rows="4" maxlength="4000" required>Wait for it… you won't believe what happens next!</textarea>
+            <div class="line">
+              <select aria-label="Media type" id="media"><option value="video">Video</option><option value="image">Image</option><option value="none">Text only</option></select>
+              <button class="secondary" id="check">Run test</button>
+            </div>
+            <output id="result" role="status"></output>
+          </form>
+        </section>
+      </aside>
+    </div>
+  </section>
+  <section id="archive" hidden>
+    <div class="title"><h1>Archive</h1><div class="actions"><button id="export" class="secondary">Export JSON</button><button id="clear" class="link">Clear archive</button></div></div>
+    <div class="tools">
+      <input type="search" placeholder="Search posts or @handles" aria-label="Search archive" id="search">
+      <select id="show" aria-label="Show decisions"><option value="all">All posts</option><option value="hidden">Hidden</option><option value="kept">Kept</option></select>
+    </div>
+    <div id="entries" class="panel"></div>
+    <button class="secondary" id="more" hidden>Load more</button>
+  </section>
+</main>
+</body>
+</html>

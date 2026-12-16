@@ -1,0 +1,19 @@
+{
+  "name": "feed-sieve",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": "github:nebanche/feed-sieve",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "demo": "node demo/server.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "fake-indexeddb": "^6.2.9",
+    "jsdom": "^26.1.0"
+  }
+}

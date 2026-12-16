@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Feed Sieve · Sample timeline</title>
+  <link rel="icon" href="icon32.png">
+  <link rel="stylesheet" href="ui.css">
+  <link rel="stylesheet" href="content.css">
+  <style>
+    .wrap { max-width: 670px; }
+    header .wrap { padding-block: 16px; }
+    .panel { padding: 0; overflow: hidden; }
+    .panel > div { padding: 18px 24px; }
+    .panel > div + div { border-top: 1px solid var(--edge); }
+    .panel > div:has(.feed-sieve-notice) { padding: 0; }
+    .feed-sieve-notice { padding: 14px 24px; border: 0; color: var(--muted); }
+    .feed-sieve-notice button { font-weight: 500; border-color: var(--edge); color: var(--ink); }
+    time, article span { color: var(--muted); font-size: 14px; }
+    [data-testid=tweetText] { margin-top: 6px; }
+    [data-testid=videoPlayer] { background: #eee; text-align: center; padding: 24px; margin-top: 10px; }
+    [role=tab] { font-weight: 600; }
+    [role=tab][aria-selected=true] { text-decoration: underline 3px var(--orange); text-underline-offset: 8px; }
+    #pause { margin-left: auto; }
+    .tools { margin: 24px 0 16px; gap: 24px; }
+  </style>
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar"><div class="brand"><img src="icon48.png" alt="">Feed Sieve</div><a href="options.html" class="out">Filter settings →</a></div></header>
+  <main class="wrap" data-testid="primaryColumn">
+    <h1>Sample timeline</h1>
+    <p>Try the offline rules on fictional posts. This demo has its own <a href="options.html#archive">local archive</a>.</p>
+    <div class="tools" role="tablist" aria-label="Timeline">
+      <button role="tab" aria-selected="true">For You</button>
+      <button role="tab" aria-selected="false">Following</button>
+      <button id="pause" class="secondary">Pause filter</button>
+    </div>
+    <section class="panel" hidden></section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Feed Sieve</title>
+  <link rel="stylesheet" href="ui.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body class="popup">
+  <div class="line"><div class="brand"><img src="icon32.png" alt="">Feed Sieve</div><input type="checkbox" role="switch" id="enabled" aria-label="Filter feed" disabled></div>
+  <p id="scope"></p>
+  <p id="error" role="alert" hidden></p>
+  <div class="summary">
+    <div class="number"><strong id="ratio">0%</strong> hidden</div>
+    <div class="meter"><i></i></div>
+    <p id="counts"></p>
+  </div>
+  <div class="line"><a class="link" href="options.html#archive" target="_blank">Review archive →</a><a class="primary" href="options.html#filter" target="_blank">Settings</a></div>
+</body>
+</html>
